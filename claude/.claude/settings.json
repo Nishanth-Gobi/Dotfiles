@@ -13,6 +13,9 @@
       "Read(**/.env.*)"
     ]
   },
+  "model": "fable[1m]",
+  "effortLevel": "high",
+  "tui": "fullscreen",
   "skipDangerousModePermissionPrompt": true,
   "remoteControlAtStartup": true,
   "agentPushNotifEnabled": true

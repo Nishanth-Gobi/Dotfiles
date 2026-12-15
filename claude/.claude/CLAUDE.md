@@ -12,3 +12,6 @@
 - Logically atomic commits — one logical unit per commit.
 - Hotfix / on-call: skip grill and refactor, fix forward, refactor later.
 - Never run `git commit`. Stage as needed, then propose the commit command (HEREDOC for multi-line bodies) and stop. User runs it.
+# graphify
+- **graphify** (`~/.claude/skills/graphify/SKILL.md`) - any input to knowledge graph. Trigger: `/graphify`
+When the user types `/graphify`, invoke the Skill tool with `skill: "graphify"` before doing anything else.
