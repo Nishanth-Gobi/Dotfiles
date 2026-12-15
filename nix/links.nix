@@ -52,7 +52,7 @@ in
       ".claude/skills/grill-with-docs"
       ".claude/skills/handoff"
     ])
-    (lib.mkIf pkgs.stdenv.isDarwin (lib.mkMerge [
+    (lib.mkIf pkgs.stdenv.hostPlatform.isDarwin (lib.mkMerge [
       (fromModule "aerospace" [ ".config/aerospace" ])
       (fromModule "raycast" [ ".config/raycast/Raycast 2025-01-24 20.21.44.rayconfig" ])
     ]))
