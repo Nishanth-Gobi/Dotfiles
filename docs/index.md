@@ -1,6 +1,6 @@
 # Dotfiles
 
-Modern, XDG-compliant, modular configuration for macOS (Apple Silicon).
+Modern, XDG-compliant, modular configuration for macOS (Apple Silicon) and Linux VMs.
 Built for speed, minimalism, and a "clean home" philosophy.
 
 ## Architecture
