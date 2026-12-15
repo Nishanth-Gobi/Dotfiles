@@ -36,8 +36,7 @@
     onActivation = {
       autoUpdate = false; # don't `brew update` on every rebuild
       upgrade = false;    # don't upgrade on every rebuild
-      cleanup = "none";   # SAFE MODE: never uninstall anything not listed.
-                          # Switch to "zap" once this list is complete.
+      cleanup = "zap";    # Uninstall anything not listed, including its app data.
     };
 
     taps = [
