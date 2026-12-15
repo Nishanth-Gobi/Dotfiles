@@ -40,35 +40,26 @@
     };
 
     taps = [
+      "deskflow/tap"
       "nikitabobko/tap"
-      "oven-sh/bun"
-      "tesslio/tap"
     ];
 
     # Formulae that stay in Homebrew for now:
     #  - language runtimes  → later: per-project Nix dev shells
-    #  - services / VMs     → Docker stack, Ollama
+    #  - services / VMs     → Docker stack
     #  - hardware / ssh     → verify YubiKey + FIDO ssh keys before moving
-    #  - unknown to nixpkgs → herdr
     brews = [
       # runtimes
-      "node@20"
       "node@22"
-      "python@3.12"
       "openjdk@21"
       "gradle"
-      "ghcup"
-      "oven-sh/bun/bun"
       # containers & services
       "colima"
       "docker"
       "docker-compose"
-      "ollama"
       # hardware / security
       "openssh"
       "ykman"
-      # other
-      "herdr"
     ];
 
     # GUI apps — Homebrew's strength.
@@ -77,31 +68,25 @@
       "android-commandlinetools"
       "bitwarden"
       "blender"
-      "bruno"
       "claude-code"
       "codex"
-      "codex-app"
+      "deskflow/tap/deskflow"
       "discord"
-      "google-chrome"
       "helium-browser"
       "homerow"
       "kitty"
+      "ladybird"
       "lm-studio"
       "localsend"
-      "ngrok"
-      "nordvpn"
       "obsidian"
-      "pinta"
       "protonvpn"
       "raycast"
+      "search-browser"
       "slack"
-      "superset"
       "t3-code@nightly"
-      "tablecruncher"
       "tailscale-app"
       "utm"
       "vlc"
-      "zed"
       "zen"
     ];
   };

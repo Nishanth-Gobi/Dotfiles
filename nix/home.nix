@@ -11,21 +11,18 @@
   # (Homebrew name → nixpkgs name, where they differ.)
   home.packages = with pkgs; [
     bat
+    bun
     btop
     delta            # brew: git-delta
     fastfetch
     fzf
     gh
-    git-filter-repo
-    gitleaks
-    graphviz
     lazygit
     neovim
-    pandoc
-    poppler-utils    # brew: poppler (pdftotext, pdfinfo, ...)
     ripgrep
     tmux
     tree
+    uv
     vhs
     yt-dlp
   ];
