@@ -77,8 +77,8 @@ sudo darwin-rebuild switch --flake ~/dotfiles#mbp
 # Update zsh plugin submodules
 git submodule update --remote --merge
 
-# Refresh Brewfile from current state
-brew bundle dump --force --file=~/dotfiles/Brewfile
+# Add a package: CLI tools in nix/home.nix, GUI apps (casks) in nix/darwin.nix, then:
+sudo darwin-rebuild switch --flake ~/dotfiles#mbp
 ```
 
 ## Local docs preview

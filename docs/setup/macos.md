@@ -42,8 +42,12 @@ Anything machine-specific (API tokens, Java home, Android SDK) goes in
 `~/.config/zsh/host.zsh`. That file is gitignored. `.zshrc` sources it
 if present, skips silently otherwise.
 
-## Brewfile update
+## Adding packages
+
+CLI tools go in `home.packages` in `nix/home.nix`; GUI apps go in the
+`homebrew.casks` list in `nix/darwin.nix`. nix-darwin runs `brew bundle`
+for the casks on every rebuild:
 
 ```sh
-brew bundle dump --force --file=~/dotfiles/Brewfile
+sudo darwin-rebuild switch --flake ~/dotfiles#mbp
 ```
