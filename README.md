@@ -43,11 +43,11 @@ standalone Home Manager (`#nish@<arch>-linux`) on Linux. See the
 | nvim       | LazyVim-based editor                     | both     |
 | kitty      | Terminal emulator                        | both     |
 | tmux       | Terminal multiplexer                     | both     |
+| colima     | Docker VM settings                       | macOS    |
 | zed        | Zed editor settings + keymaps            | both     |
 | btop       | System monitor                           | both     |
 | fastfetch  | System info on shell startup             | both     |
 | lazygit    | Git TUI                                  | both     |
-| aws        | AWS CLI config (dummy creds, not linked) | both     |
 | claude     | Global Claude Code config + skills       | both     |
 | assets     | Wallpapers, terminal art, ASCII          | both     |
 | aerospace  | Tiling window manager                    | macOS    |

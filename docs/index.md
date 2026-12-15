@@ -40,6 +40,5 @@ See [Setup → macOS](setup/macos.md) for details.
 | [btop](modules/btop.md) | System monitor |
 | [fastfetch](modules/fastfetch.md) | System info |
 | [lazygit](modules/lazygit.md) | Git TUI |
-| [aws](modules/aws.md) | AWS CLI config |
 | [aerospace](modules/aerospace.md) | macOS tiling WM |
 | [assets](modules/assets.md) | Wallpapers, terminal art |
