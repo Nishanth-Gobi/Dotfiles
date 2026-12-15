@@ -17,6 +17,7 @@
   # Use Touch ID for sudo — a small, visible proof that nix-darwin
   # is configuring the system, not just installing packages.
   security.pam.services.sudo_local.touchIdAuth = true;
+  security.pam.services.sudo_local.reattach = true; # Touch ID inside tmux too
 
   # macOS settings (`defaults write` under the hood). Uncomment to try.
   # system.defaults.dock.autohide = true;
