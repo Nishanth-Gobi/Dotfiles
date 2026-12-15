@@ -10,19 +10,19 @@ Global Claude Code config. Layered scope intent:
 
 This module ships the global scope.
 
-## What's stowed
+## What's linked
 
 - `CLAUDE.md` — global preferences (code style, workflow)
 - `settings.json` — permission allowlist + agent toggles (see below)
 - `skills/` — hand-picked skills from [mattpocock/skills](https://github.com/mattpocock/skills): `caveman`, `grill-me`, `grill-with-docs`, `handoff`
 
-## What's NOT stowed
+## What's NOT linked
 
 Runtime state (transcripts, sessions, plugin cache, paste cache, telemetry) stays as real dirs under `~/.claude/`. `.gitignore` uses allowlist pattern so future Claude versions can add new runtime paths without leaking into the repo.
 
-## Stow quirk: `--no-folding`
+## Per-child links
 
-`~/.claude/` is shared with runtime writes, so `install.sh` passes `--no-folding` for this module only. Without it, stow would symlink the whole `~/.claude` → repo and runtime writes would land in the repo. With it, individual children (`settings.json`, `CLAUDE.md`, `skills/*`) get linked, and `~/.claude` stays a real dir.
+`~/.claude/` is shared with runtime writes, so `nix/links.nix` links only its tracked children (`settings.json`, `CLAUDE.md`, each skill under `skills/`). `~/.claude` itself stays a real dir, so runtime writes never land in the repo.
 
 ## CLAUDE.md
 
@@ -58,4 +58,4 @@ Runtime state (transcripts, sessions, plugin cache, paste cache, telemetry) stay
 
 - **Hooks.** The old Superset notification hooks (gated by `$SUPERSET_HOME_DIR`) were removed once that tool fell out of use.
 - **Plugin enablement.** The `caveman` plugin was disabled when the mattpocock `caveman` skill replaced it. Skill files in `skills/` are simpler to manage than plugin install metadata.
-- **Secrets / per-machine overrides.** Belong in `~/.claude/settings.local.json` (gitignored). Don't add machine-specific paths or tokens to the stowed `settings.json`.
+- **Secrets / per-machine overrides.** Belong in `~/.claude/settings.local.json` (gitignored). Don't add machine-specific paths or tokens to the linked `settings.json`.

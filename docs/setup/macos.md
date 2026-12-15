@@ -12,34 +12,28 @@ cd ~/dotfiles
 
 `install.sh` will:
 
-1. Install Homebrew if missing.
-2. `brew bundle` the [Brewfile](https://github.com/Nishanth-Gobi/Dotfiles/blob/main/Brewfile).
-3. `git submodule update --init --recursive` for zsh plugins.
-4. `mkdir -p ~/.config`.
-5. Dry-run `stow` each module; abort on conflict.
-6. `stow --restow` each module (idempotent).
+1. Install Nix (Determinate) if missing.
+2. `git submodule update --init --recursive` for zsh plugins.
+3. `darwin-rebuild switch --flake .#mbp` (via `nix run nix-darwin` on first run). That applies
+   macOS settings, Homebrew casks, CLI packages and the dotfile links in one step.
 
 ## Run order matters
 
 Run `install.sh` **before** launching any app whose config it manages
 (Aerospace, Kitty, Zed, etc.). If the app launches first, it creates a
-default config in `~/.config/<app>/`, which collides with stow.
+default config in `~/.config/<app>/`. Home Manager refuses to overwrite it
+and names the path.
 
-If you hit a conflict:
+If you hit a conflict, delete (or move out of `~/.config`) the file it names
+and re-run `./install.sh`.
 
-```sh
-# Move existing file aside
-mv ~/.config/kitty/kitty.conf ~/.config/kitty/kitty.conf.bak
+## Rebuild after changing the Nix config
 
-# Re-run install
-./install.sh
-```
-
-## Manual rerun for one module
+Edits to linked config files apply immediately. Only changes under `nix/`
+(new links, packages, macOS settings) need a rebuild:
 
 ```sh
-cd ~/dotfiles
-stow -d . -t ~ --restow kitty
+sudo darwin-rebuild switch --flake ~/dotfiles#mbp
 ```
 
 ## Secrets

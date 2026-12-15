@@ -5,6 +5,8 @@
 # ─────────────────────────────────────────────────────────────────────────────
 { pkgs, ... }:
 {
+  imports = [ ./links.nix ];
+
   # CLI tools moved from Homebrew to Nix.
   # (Homebrew name → nixpkgs name, where they differ.)
   home.packages = with pkgs; [
@@ -22,17 +24,11 @@
     pandoc
     poppler-utils    # brew: poppler (pdftotext, pdfinfo, ...)
     ripgrep
-    stow
     tmux
     tree
     vhs
     yt-dlp
   ];
-
-  # Dotfiles: you already manage them with stow, so home-manager stays out
-  # of them for now. Later you can move them here one program at a time,
-  # e.g. programs.git / programs.tmux / programs.zsh — but un-stow each one
-  # first, or the two tools will fight over the same symlinks.
 
   home.stateVersion = "26.05"; # compatibility marker; don't bump casually
 }

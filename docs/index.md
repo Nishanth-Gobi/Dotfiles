@@ -5,9 +5,10 @@ Built for speed, minimalism, and a "clean home" philosophy.
 
 ## Architecture
 
-Each tool is a [GNU Stow](https://www.gnu.org/software/stow/) package: `<tool>/.config/<tool>/...`.
-Running `stow <tool>` symlinks its contents into `$HOME`, keeping `$HOME` tidy and
-configs colocated under `$XDG_CONFIG_HOME`.
+Each tool is a module mirroring `$HOME`: `<tool>/.config/<tool>/...`.
+[Home Manager](https://github.com/nix-community/home-manager) symlinks the files into
+`$HOME` (see `nix/links.nix`), keeping `$HOME` tidy and configs colocated under
+`$XDG_CONFIG_HOME`. Links point at the repo, so edits apply without a rebuild.
 
 ```text
 dotfiles/

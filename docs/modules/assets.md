@@ -1,6 +1,6 @@
 # assets
 
-Wallpapers, terminal-protocol art, and ASCII art. Stowed into
+Wallpapers, terminal-protocol art, and ASCII art. Linked into
 `~/Pictures/` and `~/.config/zsh/ascii/`.
 
 ## Wallpapers

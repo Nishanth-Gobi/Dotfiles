@@ -5,33 +5,27 @@ Primary use case: VMs (Debian, Ubuntu, Arch). Tested where noted.
 ## Bootstrap
 
 ```sh
-sudo apt-get install -y git stow zsh   # Debian/Ubuntu
+sudo apt-get install -y git zsh   # Debian/Ubuntu
 # OR
-sudo pacman -S --needed git stow zsh   # Arch
+sudo pacman -S --needed git zsh   # Arch
 
 git clone --recursive https://github.com/Nishanth-Gobi/Dotfiles.git ~/dotfiles
 cd ~/dotfiles
 ./install.sh
 ```
 
-`install.sh` on Linux **skips** automatic package install — distro
-fragmentation (pkg name differences between apt/pacman/dnf) is too
-fragile to script reliably. Install packages by hand per distro.
+`install.sh` installs Nix, then applies the standalone Home Manager
+config `#nish@$(uname -m)-linux`: the same CLI packages and dotfile links
+as macOS (`nix/home.nix`), without nix-darwin. It assumes the user is
+`nish` with home `/home/nish`; edit `flake.nix` for anything else.
 
-## Suggested package list
-
-Cross-platform CLI tools used by these dotfiles:
-
-- `git`, `stow`, `zsh`, `neovim`
-- `bat` (Debian: `batcat`)
-- `tree`, `btop`, `fastfetch`
-- `kitty`, `curl`, `unzip`
+CLI tools come from `nix/home.nix`. From the distro you still need
+`git`, `zsh`, `curl` and, on a desktop, `kitty`.
 
 ## macOS-only modules
 
-`install.sh` skips `aerospace` and `raycast` on Linux automatically —
-both are macOS-only apps.
+`nix/links.nix` links `aerospace` and `raycast` on macOS only.
 
-## Stow conflicts
+## Conflicts
 
 Identical behavior to macOS — see [macOS → Run order matters](macos.md#run-order-matters).

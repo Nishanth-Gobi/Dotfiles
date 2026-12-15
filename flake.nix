@@ -41,5 +41,16 @@
         }
       ];
     };
+
+    # Linux VMs: same user layer, no nix-darwin.
+    # Build with:  nix run home-manager -- switch --flake ~/dotfiles#nish@$(uname -m)-linux
+    homeConfigurations = nixpkgs.lib.genAttrs' [ "x86_64-linux" "aarch64-linux" ] (system:
+      nixpkgs.lib.nameValuePair "nish@${system}" (home-manager.lib.homeManagerConfiguration {
+        pkgs = nixpkgs.legacyPackages.${system};
+        modules = [
+          ./nix/home.nix
+          { home.username = "nish"; home.homeDirectory = "/home/nish"; }
+        ];
+      }));
   };
 }

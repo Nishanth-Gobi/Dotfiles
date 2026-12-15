@@ -1,16 +1,17 @@
 # Modules
 
-Each module is a [GNU Stow](https://www.gnu.org/software/stow/) package.
+Each module mirrors `$HOME`, and Home Manager links it into place.
 Adding a new one:
 
 ```sh
 mkdir -p mytool/.config/mytool
 mv ~/.config/mytool/* mytool/.config/mytool/
-stow -d ~/dotfiles -t ~ mytool
 ```
 
-Then append `mytool` to the `COMMON_MODULES` (or `MACOS_MODULES`) array in
-[install.sh](https://github.com/Nishanth-Gobi/Dotfiles/blob/main/install.sh).
+Then add a `fromModule "mytool" [ ".config/mytool" ]` entry to
+[nix/links.nix](https://github.com/Nishanth-Gobi/Dotfiles/blob/main/nix/links.nix)
+and rebuild. Link the whole directory unless the app writes runtime state
+into it; then list the tracked files individually.
 
 ## Live module pages
 
