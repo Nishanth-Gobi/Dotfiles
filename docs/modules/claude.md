@@ -14,7 +14,7 @@ This module ships the global scope.
 
 - `CLAUDE.md` — global preferences (code style, workflow)
 - `settings.json` — permission allowlist + agent toggles (see below)
-- `skills/` — hand-picked skills from [mattpocock/skills](https://github.com/mattpocock/skills): `caveman`, `grill-me`, `grill-with-docs`, `handoff`
+- `skills/` — hand-picked skills from [mattpocock/skills](https://github.com/mattpocock/skills): `caveman`, `grill-me`, `grill-with-docs`, `handoff`; plus `find-skills` from [vercel-labs/skills](https://github.com/vercel-labs/skills)
 
 ## What's NOT linked
 

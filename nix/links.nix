@@ -49,6 +49,7 @@ in
       ".claude/CLAUDE.md"
       ".claude/settings.json"
       ".claude/skills/caveman"
+      ".claude/skills/find-skills"
       ".claude/skills/grill-me"
       ".claude/skills/grill-with-docs"
       ".claude/skills/handoff"
