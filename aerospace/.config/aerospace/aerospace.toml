@@ -14,14 +14,8 @@ key-mapping.preset = 'qwerty'
 # Letter workspaces = apps, numbers = scratch
 persistent-workspaces = ['1', '2', '3', 'B', 'C', 'N', 'T']
 
-# App workspaces live on the external monitor when it's plugged in, laptop otherwise.
-# The laptop screen then just holds a scratch workspace you can ignore.
-[workspace-to-monitor-force-assignment]
-B = ['CB342', 'main']
-C = ['CB342', 'main']
-N = ['CB342', 'main']
-2 = ['CB342', 'main']   # Slack lives here
-T = ['CB342', 'main']
+# No workspace is pinned to a monitor. Hyper+key summons a workspace to the focused
+# monitor, so which screen shows what is decided by where you are, not by config.
 
 # Apps open in their workspace
 [[on-window-detected]]
@@ -71,14 +65,15 @@ run = 'layout floating'
 
 # Everything is Hyper (Caps Lock). Hyper Space / ; are Homerow; V E F G Q K left for Raycast.
 [mode.main.binding]
-cmd-alt-ctrl-shift-t = 'workspace T'   # Terminal
-cmd-alt-ctrl-shift-b = 'workspace B'   # Browser
-cmd-alt-ctrl-shift-c = 'workspace C'   # Code
-cmd-alt-ctrl-shift-n = 'workspace N'   # Notes
-cmd-alt-ctrl-shift-1 = 'workspace 1'
-cmd-alt-ctrl-shift-2 = 'workspace 2'
-cmd-alt-ctrl-shift-3 = 'workspace 3'
+cmd-alt-ctrl-shift-t = 'summon-workspace T'   # Terminal
+cmd-alt-ctrl-shift-b = 'summon-workspace B'   # Browser
+cmd-alt-ctrl-shift-c = 'summon-workspace C'   # Code
+cmd-alt-ctrl-shift-n = 'summon-workspace N'   # Notes
+cmd-alt-ctrl-shift-1 = 'summon-workspace 1'
+cmd-alt-ctrl-shift-2 = 'summon-workspace 2'
+cmd-alt-ctrl-shift-3 = 'summon-workspace 3'
 cmd-alt-ctrl-shift-tab = 'workspace-back-and-forth'
+cmd-alt-ctrl-shift-o = 'focus-monitor --wrap-around next'   # Other screen
 
 cmd-alt-ctrl-shift-h = 'focus left'
 cmd-alt-ctrl-shift-j = 'focus down'
@@ -133,4 +128,3 @@ cmd-alt-ctrl-shift-tab = ['move-workspace-to-monitor --wrap-around next', 'mode 
 cmd-alt-ctrl-shift-f = ['layout floating tiling', 'mode main']
 cmd-alt-ctrl-shift-r = ['flatten-workspace-tree', 'mode main']
 cmd-alt-ctrl-shift-backspace = ['close-all-windows-but-current', 'mode main']
-
