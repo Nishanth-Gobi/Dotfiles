@@ -64,6 +64,28 @@ for any repo under `~/work/`. Also machine-local. See the
 [git module page](https://dotfiles.nishanthgobi.com/modules/git/)
 for the full pattern.
 
+## Packages
+
+Nix owns every installed package; Homebrew is only the installer for
+casks and a few formulae.
+
+| What | Where |
+| ---- | ----- |
+| CLI tool | `home.packages` in `nix/home.nix` |
+| GUI app | `homebrew.casks` in `nix/darwin.nix` |
+| CLI tool only on Homebrew | `homebrew.brews` in `nix/darwin.nix` |
+| Just trying something | `nix shell nixpkgs#<tool>` (nothing installed) |
+
+Add or delete the line, then rebuild:
+
+```sh
+sudo darwin-rebuild switch --flake ~/dotfiles#mbp
+```
+
+Homebrew cleanup runs in `zap` mode: every rebuild uninstalls anything not
+listed, and for casks also deletes the app's settings and data. A manual
+`brew install` only lasts until the next rebuild, so add it to the list instead.
+
 ## Maintenance
 
 ```sh
@@ -75,9 +97,6 @@ sudo darwin-rebuild switch --flake ~/dotfiles#mbp
 
 # Update zsh plugin submodules
 git submodule update --remote --merge
-
-# Add a package: CLI tools in nix/home.nix, GUI apps (casks) in nix/darwin.nix, then:
-sudo darwin-rebuild switch --flake ~/dotfiles#mbp
 ```
 
 ## Local docs preview

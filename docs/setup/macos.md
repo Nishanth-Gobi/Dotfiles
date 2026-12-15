@@ -42,12 +42,24 @@ Anything machine-specific (API tokens, Java home, Android SDK) goes in
 `~/.config/zsh/host.zsh`. That file is gitignored. `.zshrc` sources it
 if present, skips silently otherwise.
 
-## Adding packages
+## Packages
 
-CLI tools go in `home.packages` in `nix/home.nix`; GUI apps go in the
-`homebrew.casks` list in `nix/darwin.nix`. nix-darwin runs `brew bundle`
-for the casks on every rebuild:
+Nix owns every installed package; Homebrew is only the installer for
+casks and a few formulae.
+
+| What | Where |
+| ---- | ----- |
+| CLI tool | `home.packages` in `nix/home.nix` |
+| GUI app | `homebrew.casks` in `nix/darwin.nix` |
+| CLI tool only on Homebrew | `homebrew.brews` in `nix/darwin.nix` |
+| Just trying something | `nix shell nixpkgs#<tool>` (nothing installed) |
+
+Add or delete the line, then rebuild:
 
 ```sh
 sudo darwin-rebuild switch --flake ~/dotfiles#mbp
 ```
+
+Homebrew cleanup runs in `zap` mode: every rebuild uninstalls anything not
+listed, and for casks also deletes the app's settings and data. A manual
+`brew install` only lasts until the next rebuild, so add it to the list instead.
