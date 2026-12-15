@@ -9,6 +9,8 @@ alias zshrc="nvim ~/.config/zsh/.zshrc"
 alias ..="cd .."
 alias ...="cd ../.."
 
+alias npx='bunx'
+
 alias g='git'
 alias gst='git status --short'
 alias gd='git diff'
