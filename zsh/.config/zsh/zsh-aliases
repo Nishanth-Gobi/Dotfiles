@@ -10,7 +10,7 @@ alias ..="cd .."
 alias ...="cd ../.."
 
 alias g='git'
-alias gst='git status'
+alias gst='git status --short'
 alias gd='git diff'
 alias gdc='git diff --cached'
 alias gl='git pull'
