@@ -44,6 +44,7 @@ in
     ])
     (fromModule "lazygit" [ ".config/lazygit/config.yml" ])
     (fromModule "tmux" [ ".config/tmux" ])
+    (fromModule "colima" [ ".colima/default/colima.yaml" ])
     (fromModule "claude" [
       ".claude/CLAUDE.md"
       ".claude/settings.json"
